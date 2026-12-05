@@ -1,201 +1,277 @@
+import { useEffect, useRef, useState } from 'react';
+
+interface Stroke {
+  color: 'ink' | 'accent';
+  points: Array<{ x: number; y: number }>;
+}
+
 const features = [
   {
-    icon: '🔐',
     title: 'Google Sign-In',
     description:
-      'Seamless authentication with Google Sign-In integration. One click to access your boards from anywhere.',
-    highlight: true,
+      'Sign in with a Google account to open your saved boards from any browser without manual password setup.',
   },
   {
-    icon: '☁️',
     title: 'Cloud Boards',
     description:
-      'All your whiteboards are automatically saved and synced to the cloud. Access them from any device, anytime.',
-    highlight: true,
+      'Boards persist to the cloud automatically so sketches and layouts remain available across devices.',
   },
   {
-    icon: '👥',
     title: 'Real-Time Collaboration',
     description:
-      'Work together simultaneously with your team. See cursors, strokes, and edits in real-time.',
-    highlight: false,
+      'Multiple people can sketch and annotate the same workspace together with live stroke updates.',
   },
   {
-    icon: '🎨',
     title: 'Rich Drawing Tools',
     description:
-      'Pen, marker, highlighter, shapes, text, and image insertion. Everything you need for visual thinking.',
-    highlight: false,
+      'Freehand pen, highlighter, geometric shapes, text labels, and image placement in one unified toolbar.',
   },
   {
-    icon: '📱',
     title: 'Cross-Platform',
     description:
-      'Works beautifully on desktop, tablet, and mobile. Responsive design that adapts to every screen size.',
-    highlight: false,
+      'Responsive canvas controls tuned for desktop pointers, trackpads, tablets, and phone touchscreens.',
   },
   {
-    icon: '🔗',
-    title: 'Share & Export',
+    title: 'Share and Export',
     description:
-      'Share boards with a simple link. Export to PNG, PDF, or SVG for presentations and documentation.',
-    highlight: false,
+      'Share a direct board link or export finished diagrams to PNG, PDF, and SVG for slides and docs.',
   },
 ];
 
 export function WebBoardSection() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const drawingRef = useRef(false);
+  const strokesRef = useRef<Stroke[]>([]);
+  const [inkMode, setInkMode] = useState<'accent' | 'ink'>('accent');
+  const [strokeCount, setStrokeCount] = useState(0);
+
+  const redraw = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const styles = getComputedStyle(document.documentElement);
+    const inkColor = styles.getPropertyValue('--ink-primary').trim() || '#f4f2ed';
+    const accentColor = styles.getPropertyValue('--accent').trim() || '#d97736';
+    const dotColor = 'rgba(244, 242, 237, 0.14)';
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = dotColor;
+    for (let x = 24; x < canvas.width; x += 28) {
+      for (let y = 24; y < canvas.height; y += 28) {
+        ctx.fillRect(x, y, 1.5, 1.5);
+      }
+    }
+
+    for (const stroke of strokesRef.current) {
+      if (stroke.points.length < 2) continue;
+      ctx.beginPath();
+      ctx.strokeStyle = stroke.color === 'accent' ? accentColor : inkColor;
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+      for (let i = 1; i < stroke.points.length; i++) {
+        ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+      }
+      ctx.stroke();
+    }
+  };
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const syncSize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(220, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      redraw();
+    };
+
+    syncSize();
+    window.addEventListener('resize', syncSize);
+    return () => window.removeEventListener('resize', syncSize);
+  }, []);
+
+  const getPoint = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    };
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drawingRef.current = true;
+    const pt = getPoint(e);
+    strokesRef.current.push({ color: inkMode, points: [pt, pt] });
+    setStrokeCount(strokesRef.current.length);
+    redraw();
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!drawingRef.current) return;
+    const current = strokesRef.current[strokesRef.current.length - 1];
+    if (!current) return;
+    current.points.push(getPoint(e));
+    redraw();
+  };
+
+  const handlePointerUp = () => {
+    drawingRef.current = false;
+  };
+
+  const handleUndo = () => {
+    strokesRef.current.pop();
+    setStrokeCount(strokesRef.current.length);
+    redraw();
+  };
+
+  const handleClear = () => {
+    strokesRef.current = [];
+    setStrokeCount(0);
+    redraw();
+  };
+
   return (
-    <section id="webboard" className="section-container py-32 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-20">
-          <span className="text-emerald-400 text-sm font-medium tracking-widest uppercase mb-4 block">
-            📋 Collaborative Tool
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-black font-space tracking-tighter text-white">
-            Web<span className="text-gradient">Board</span>
-          </h2>
-          <p className="text-white/30 mt-4 max-w-2xl mx-auto">
-            A real-time collaborative whiteboard that brings teams together — powered by
-            cloud sync and intuitive design.
-          </p>
+    <section id="webboard" className="site-section">
+      <div className="site-container">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="space-y-3">
+            <h2 className="type-section">WebBoard</h2>
+            <p className="type-body">
+              A browser-based collaborative whiteboard with cloud sync, drawing
+              tools, and vector export. Sketch directly on the live surface below.
+            </p>
+          </div>
+          <span className="type-meta">Live interactive preview</span>
         </div>
 
-        {/* Board mockup */}
-        <div className="glass-card rounded-3xl p-1 mb-16 max-w-4xl mx-auto">
-          <div className="rounded-[1.25rem] bg-dverse-deeper/80 p-6 relative overflow-hidden">
-            {/* Toolbar */}
-            <div className="flex items-center justify-between mb-6">
-              <div className="flex items-center gap-3">
-                <div className="w-3 h-3 rounded-full bg-red-500/60" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
-                <div className="w-3 h-3 rounded-full bg-green-500/60" />
-                <span className="text-xs text-white/20 ml-3 font-mono">
-                  webboard.dverse.app
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="px-3 py-1 rounded-full bg-dverse-glow/20 text-xs text-dverse-glow">
-                  3 Online
-                </div>
-              </div>
+        <div className="surface-panel p-4 sm:p-5 mb-12 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2" role="group" aria-label="Ink color">
+              <button
+                type="button"
+                onClick={() => setInkMode('accent')}
+                aria-pressed={inkMode === 'accent'}
+                className="btn-ghost text-sm"
+                style={{
+                  borderColor:
+                    inkMode === 'accent'
+                      ? 'var(--accent-border)'
+                      : 'var(--border-hairline)',
+                  backgroundColor:
+                    inkMode === 'accent' ? 'var(--accent-tint)' : 'transparent',
+                  color:
+                    inkMode === 'accent'
+                      ? 'var(--ink-primary)'
+                      : 'var(--ink-secondary)',
+                }}
+              >
+                <span
+                  className="w-3 h-3 rounded-full inline-block"
+                  style={{ backgroundColor: 'var(--accent)' }}
+                  aria-hidden="true"
+                />
+                <span>Amber ink</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setInkMode('ink')}
+                aria-pressed={inkMode === 'ink'}
+                className="btn-ghost text-sm"
+                style={{
+                  borderColor:
+                    inkMode === 'ink'
+                      ? 'var(--border-strong)'
+                      : 'var(--border-hairline)',
+                  backgroundColor:
+                    inkMode === 'ink' ? 'var(--bg-surface-hover)' : 'transparent',
+                  color:
+                    inkMode === 'ink'
+                      ? 'var(--ink-primary)'
+                      : 'var(--ink-secondary)',
+                }}
+              >
+                <span
+                  className="w-3 h-3 rounded-full inline-block"
+                  style={{ backgroundColor: 'var(--ink-primary)' }}
+                  aria-hidden="true"
+                />
+                <span>Bone ink</span>
+              </button>
             </div>
 
-            {/* Canvas area */}
-            <div className="h-64 relative rounded-xl border border-white/5 bg-dverse-dark/50">
-              {/* Simulated drawing elements */}
-              <svg className="w-full h-full" viewBox="0 0 800 256">
-                {/* Grid dots */}
-                {Array.from({ length: 20 }).map((_, i) =>
-                  Array.from({ length: 8 }).map((_, j) => (
-                    <circle
-                      key={`${i}-${j}`}
-                      cx={40 + i * 38}
-                      cy={16 + j * 32}
-                      r="0.5"
-                      fill="rgba(255,255,255,0.05)"
-                    />
-                  ))
-                )}
-                {/* Drawn elements */}
-                <rect
-                  x="100"
-                  y="40"
-                  width="180"
-                  height="80"
-                  rx="12"
-                  fill="none"
-                  stroke="#6c5ce7"
-                  strokeWidth="2"
-                  opacity="0.5"
-                />
-                <text x="140" y="85" fill="#6c5ce7" fontSize="12" opacity="0.7">
-                  Ideas Hub
-                </text>
-                <rect
-                  x="400"
-                  y="60"
-                  width="160"
-                  height="60"
-                  rx="12"
-                  fill="none"
-                  stroke="#22d3ee"
-                  strokeWidth="2"
-                  opacity="0.5"
-                />
-                <text x="430" y="95" fill="#22d3ee" fontSize="12" opacity="0.7">
-                  Design
-                </text>
-                <line
-                  x1="280"
-                  y1="80"
-                  x2="400"
-                  y2="90"
-                  stroke="#a855f7"
-                  strokeWidth="2"
-                  opacity="0.3"
-                  strokeDasharray="4 4"
-                />
-                <path
-                  d="M 150 180 Q 250 140 350 180 Q 450 220 550 170"
-                  fill="none"
-                  stroke="#f472b6"
-                  strokeWidth="2"
-                  opacity="0.4"
-                />
-                {/* Cursor indicators */}
-                <circle cx="420" cy="100" r="4" fill="#22d3ee" opacity="0.7" />
-                <text x="430" y="104" fill="#22d3ee" fontSize="8" opacity="0.5">
-                  Alex
-                </text>
-                <circle cx="200" cy="70" r="4" fill="#6c5ce7" opacity="0.7" />
-                <text x="210" y="74" fill="#6c5ce7" fontSize="8" opacity="0.5">
-                  You
-                </text>
-              </svg>
-
-              {/* Toolbar overlay */}
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 px-3 py-2 rounded-xl bg-black/40 backdrop-blur-sm border border-white/10">
-                {['✏️', '🖊️', '⬜', '⭕', '📝', '🖼️', '↩️'].map((tool, i) => (
-                  <button
-                    key={i}
-                    data-clickable
-                    className="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-xs transition-colors"
-                  >
-                    {tool}
-                  </button>
-                ))}
-              </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleUndo}
+                disabled={strokeCount === 0}
+                className="btn-ghost text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+                style={{ borderColor: 'var(--border-hairline)' }}
+              >
+                Undo
+              </button>
+              <button
+                type="button"
+                onClick={handleClear}
+                disabled={strokeCount === 0}
+                className="btn-ghost text-sm disabled:opacity-40 disabled:cursor-not-allowed"
+                style={{ borderColor: 'var(--border-hairline)' }}
+              >
+                Clear board
+              </button>
             </div>
+          </div>
+
+          <div
+            className="relative w-full h-64 sm:h-72 rounded-lg overflow-hidden"
+            style={{
+              backgroundColor: 'var(--bg-subtle)',
+              border: '1px solid var(--border-hairline)',
+            }}
+          >
+            <canvas
+              ref={canvasRef}
+              aria-label="Interactive WebBoard sketch canvas. Drag with pointer or touch to draw."
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              className="w-full h-full block touch-none cursor-crosshair"
+            />
+            {strokeCount === 0 && (
+              <p
+                className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm px-4 text-center"
+                style={{ color: 'var(--ink-muted)' }}
+              >
+                Draw anywhere on this canvas to test WebBoard strokes
+              </p>
+            )}
           </div>
         </div>
 
-        {/* Features grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature, i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+          {features.map((feature) => (
             <div
-              key={i}
-              className={`glass-card rounded-2xl p-6 group transition-all duration-500 ${
-                feature.highlight
-                  ? 'ring-1 ring-dverse-glow/20 bg-dverse-glow/[0.03]'
-                  : ''
-              }`}
+              key={feature.title}
+              className="pt-5 space-y-2"
+              style={{ borderTop: '1px solid var(--border-hairline)' }}
             >
-              <div className="flex items-start gap-4">
-                <span className="text-3xl">{feature.icon}</span>
-                <div>
-                  <h3 className="text-base font-bold font-space text-white flex items-center gap-2">
-                    {feature.title}
-                    {feature.highlight && (
-                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-dverse-glow/20 text-dverse-glow">
-                        KEY SPEC
-                      </span>
-                    )}
-                  </h3>
-                  <p className="text-sm text-white/30 mt-2 leading-relaxed">
-                    {feature.description}
-                  </p>
-                </div>
-              </div>
+              <h3 className="type-heading text-lg">{feature.title}</h3>
+              <p className="type-body text-sm sm:text-base">
+                {feature.description}
+              </p>
             </div>
           ))}
         </div>

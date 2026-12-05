@@ -1,93 +1,102 @@
-import { useEffect, useState } from 'react';
+const ecosystemLinks = [
+  { id: 'films', name: 'D’Films', role: 'Short films and visual narratives' },
+  { id: 'ai', name: 'D’AI', role: 'Generative video and voice tooling' },
+  { id: 'games', name: 'D’Games', role: 'Interactive iOS and web prototypes' },
+  { id: 'webboard', name: 'WebBoard', role: 'Browser whiteboard and canvas' },
+];
 
 export function HeroSection() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    setTimeout(() => setVisible(true), 300);
-  }, []);
-
   return (
-    <section
-      id="hero"
-      className="section-container flex items-center justify-center relative overflow-hidden"
-    >
-      <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        {/* Left side - spacer for the 3D "D" */}
-        <div className="hidden lg:block" />
-
-        {/* Right side - content */}
-        <div
-          className={`space-y-8 transition-all duration-1000 ${
-            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-          }`}
-        >
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dverse-glow/10 border border-dverse-glow/20 text-dverse-glow text-xs font-medium tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-dverse-glow animate-breathe" />
-              The Digital Ecosystem
-            </div>
-          </div>
-
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black font-space leading-[0.9] tracking-tighter">
-            <span className="text-white"></span>
-            <br />
-            <span className="text-gradient">Dhairya</span>
-            <br />
-            <span className="text-white/80">Shah</span>
-          </h1>
-
-          <p className="text-lg text-white/40 max-w-md leading-relaxed">
-            A young aspirator creating ecosystems where cinema, AI, gaming, and collaborative tools
-            converge into one unified creative universe.
-          </p>
-
-          <div className="flex flex-wrap gap-4">
-            <button
-              data-clickable
-              onClick={() => {
-                document.getElementById('films')?.scrollIntoView({ behavior: 'smooth' });
+    <section id="hero" className="hero-stage">
+      <div className="site-container">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] gap-12 items-center">
+          <div className="space-y-7 min-w-0">
+            <h1
+              className="type-display hero-enter-1"
+              style={{
+                fontSize: 'clamp(3.25rem, 8vw, 6.25rem)',
+                color: 'var(--ink-primary)',
               }}
-              className="group px-8 py-4 rounded-2xl bg-gradient-to-r from-dverse-glow to-dverse-glow2 text-white font-semibold text-sm hover:shadow-xl hover:shadow-dverse-glow/30 transition-all duration-300 hover:scale-105"
             >
-              Explore the Verse
-              <span className="inline-block ml-2 group-hover:translate-x-1 transition-transform">
-                →
-              </span>
-            </button>
-            <button
-              data-clickable
-              onClick={() => {
-                document.getElementById('quest')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="px-8 py-4 rounded-2xl glass-card text-white/70 font-semibold text-sm hover:text-white transition-all duration-300"
+              Dhairya Shah
+            </h1>
+
+            <p className="type-body text-lg sm:text-xl hero-enter-2">
+              Founder of D’Verse in Pune, building films, AI tools, games, and
+              WebBoard.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1 hero-enter-3">
+              <a href="#films" className="btn-primary">
+                <span>View D’Verse work</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+
+              <a
+                href="https://d-verse.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                <span>Open d-verse.in</span>
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 11L11 5M6.5 5H11V9.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+
+            <div
+              className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 pt-8 mt-4"
+              style={{ borderTop: '1px solid var(--border-hairline)' }}
             >
-              D'Quest Contact
-            </button>
+              {ecosystemLinks.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className="group flex flex-col justify-center min-h-[44px] py-1"
+                >
+                  <span
+                    className="text-sm font-semibold"
+                    style={{ color: 'var(--ink-primary)' }}
+                  >
+                    {item.name}
+                  </span>
+                  <span className="text-sm" style={{ color: 'var(--ink-muted)' }}>
+                    {item.role}
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-6 pt-8 border-t border-white/5">
-            <div>
-              <div className="text-2xl font-bold text-gradient font-space">1B+</div>
-              <div className="text-xs text-white/30 mt-1">Followers Reached</div>
-            </div>
-            <div>
-              <div className="text-2xl font-bold text-gradient font-space">5+</div>
-              <div className="text-xs text-white/30 mt-1">Ecosystems</div>
-            </div>
-            <div>
-              <div className="text-2xl font-bold text-gradient font-space">∞</div>
-              <div className="text-xs text-white/30 mt-1">Possibilities</div>
-            </div>
-          </div>
+          <div className="hidden lg:block min-h-[360px]" aria-hidden="true" />
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-float">
-        <span className="text-xs text-white/20 tracking-widest uppercase">Scroll</span>
-        <div className="w-px h-8 bg-gradient-to-b from-dverse-glow/50 to-transparent" />
       </div>
     </section>
   );

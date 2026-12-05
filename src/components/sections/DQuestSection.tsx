@@ -1,223 +1,172 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
+
+const skills = [
+  'React',
+  'TypeScript',
+  'Three.js',
+  'WebGL',
+  'Swift / iOS',
+  'AI / ML',
+  'Blender',
+  'Cinema 4D',
+  'After Effects',
+  'Figma',
+  'Node.js',
+  'Python',
+  'Firebase',
+];
+
+const externalLinks = [
+  {
+    label: 'Portfolio',
+    value: 'dhairya-s.me',
+    href: 'https://dhairya-s.me',
+  },
+  {
+    label: 'D’Verse Hub',
+    value: 'd-verse.in',
+    href: 'https://d-verse.in',
+  },
+  {
+    label: 'GitHub',
+    value: 'github.com/Dcode9',
+    href: 'https://github.com/Dcode9',
+  },
+];
 
 export function DQuestSection() {
-  const [warping, setWarping] = useState(false);
-  const [phase, setPhase] = useState<'idle' | 'warped'>('idle');
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const [statusMessage, setStatusMessage] = useState('');
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && phase === 'idle') {
-            setWarping(true);
-            setTimeout(() => {
-              setWarping(false);
-              setPhase('warped');
-            }, 1200);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+  const handleCopyEmail = async () => {
+    const email = 'hello@dverse.studio';
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatusMessage('Copied hello@dverse.studio to clipboard.');
+    } catch {
+      setStatusMessage('Email address: hello@dverse.studio');
     }
-    return () => observer.disconnect();
-  }, [phase]);
-
-  const questItems = [
-    {
-      icon: '⚡',
-      label: 'Email',
-      value: 'hello@dverse.studio',
-      action: 'Copy to clipboard',
-    },
-    {
-      icon: '🌐',
-      label: 'Portfolio',
-      value: 'dverse.studio',
-      action: 'Visit site',
-    },
-    {
-      icon: '🐦',
-      label: 'Social',
-      value: '@dverse_studio',
-      action: 'Follow',
-    },
-    {
-      icon: '💼',
-      label: 'LinkedIn',
-      value: 'D\'Verse Studio',
-      action: 'Connect',
-    },
-  ];
-
-  const skills = [
-    'React', 'Three.js', 'WebGL', 'Swift/iOS', 'AI/ML',
-    'Cinema 4D', 'After Effects', 'Blender', 'Figma',
-    'Node.js', 'Python', 'Firebase',
-  ];
+    window.setTimeout(() => setStatusMessage(''), 4000);
+  };
 
   return (
-    <section
-      id="quest"
-      ref={sectionRef}
-      className={`section-container py-32 relative overflow-hidden ${warping ? 'animate-warp' : ''}`}
-    >
-      {/* Warp speed lines */}
-      {warping && (
-        <div className="fixed inset-0 z-50 pointer-events-none">
-          <div className="absolute inset-0 bg-dverse-dark">
-            {Array.from({ length: 60 }).map((_, i) => (
-              <div
-                key={i}
-                className="absolute bg-gradient-to-r from-dverse-glow to-dverse-cyan"
-                style={{
-                  top: `${Math.random() * 100}%`,
-                  left: '50%',
-                  width: `${Math.random() * 300 + 100}px`,
-                  height: '1px',
-                  transform: `translateX(-50%) rotate(${Math.random() * 360}deg)`,
-                  opacity: Math.random() * 0.8,
-                  animation: `shimmer ${0.3 + Math.random() * 0.5}s linear infinite`,
-                }}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-20">
-          <span className="text-dverse-glow2 text-sm font-medium tracking-widest uppercase mb-4 block">
-            🚀 Contact & About
-          </span>
-          <h2 className="text-4xl sm:text-6xl font-black font-space tracking-tighter text-white mb-4">
-            D'<span className="text-gradient">Quest</span>
-          </h2>
-          <p className="text-white/30 max-w-2xl mx-auto text-lg">
-            You've traversed the D'Verse. Ready to embark on a quest together? 
-            Let's build something extraordinary.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          {/* Left - About / Skills */}
-          <div className="space-y-8">
-            <div className="glass-card rounded-3xl p-8">
-              <h3 className="text-xl font-bold font-space text-white mb-4">
-                About the Architect
-              </h3>
-              <p className="text-sm text-white/30 leading-relaxed mb-6">
-                A Creative Technologist at the intersection of cinema, artificial intelligence,
-                and interactive media. Crafting digital experiences that push boundaries and
-                redefine what's possible on the web and mobile platforms.
-              </p>
-
-              {/* Skill orbs */}
-              <div className="flex flex-wrap gap-2">
-                {skills.map((skill, i) => (
-                  <span
-                    key={i}
-                    data-clickable
-                    className="px-4 py-2 rounded-full text-xs font-medium bg-white/5 text-white/40 border border-white/5 hover:border-dverse-glow/30 hover:text-dverse-glow hover:bg-dverse-glow/5 transition-all duration-300"
-                  >
-                    {skill}
-                  </span>
-                ))}
+    <>
+      <section id="quest" className="site-section">
+        <div className="site-container">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-12 items-start">
+            <div className="space-y-8">
+              <div className="space-y-3">
+                <h2 className="type-section">D’Quest</h2>
+                <p className="type-body text-base sm:text-lg">
+                  Building at the intersection of software engineering, 3D
+                  cinematography, and applied AI from Pune, India. Reach out for
+                  collaborations on films, web apps, or experimental tools.
+                </p>
               </div>
-            </div>
 
-            {/* Quest Stats */}
-            <div className="glass-card rounded-3xl p-8">
-              <h3 className="text-lg font-bold font-space text-white mb-6">
-                Quest Stats
-              </h3>
               <div className="space-y-4">
-                {[
-                  { label: 'Experience', value: 95, color: '#6c5ce7' },
-                  { label: 'Creativity', value: 99, color: '#a855f7' },
-                  { label: 'Technical', value: 92, color: '#22d3ee' },
-                  { label: 'Collaboration', value: 97, color: '#f472b6' },
-                ].map((stat, i) => (
-                  <div key={i}>
-                    <div className="flex justify-between text-xs mb-1.5">
-                      <span className="text-white/50">{stat.label}</span>
-                      <span className="text-white/30">{stat.value}%</span>
-                    </div>
-                    <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
-                      <div
-                        className="h-full rounded-full transition-all duration-1000 ease-out"
-                        style={{
-                          width: phase === 'warped' ? `${stat.value}%` : '0%',
-                          backgroundColor: stat.color,
-                          boxShadow: `0 0 12px ${stat.color}40`,
-                        }}
-                      />
-                    </div>
-                  </div>
+                <h3 className="type-heading text-base">Core tools and stack</h3>
+                <ul className="flex flex-wrap gap-2 list-none p-0 m-0">
+                  {skills.map((skill) => (
+                    <li key={skill} className="tag-chip">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="surface-panel p-6 sm:p-8 space-y-6">
+              <div className="space-y-2">
+                <h3 className="type-heading text-xl">Start a conversation</h3>
+                <p className="type-body text-sm sm:text-base">
+                  Send a note directly or browse active D’Verse repositories and
+                  live apps.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="btn-primary"
+                >
+                  <span>Copy hello@dverse.studio</span>
+                </button>
+
+                <a
+                  href="mailto:hello@dverse.studio"
+                  className="btn-secondary"
+                >
+                  <span>Open email client</span>
+                </a>
+              </div>
+
+              <div
+                role="status"
+                aria-live="polite"
+                className="min-h-[1.25rem] text-sm"
+                style={{ color: 'var(--accent)' }}
+              >
+                {statusMessage}
+              </div>
+
+              <div
+                className="divide-y pt-2"
+                style={{
+                  borderTop: '1px solid var(--border-hairline)',
+                  borderColor: 'var(--border-hairline)',
+                }}
+              >
+                {externalLinks.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-4 min-h-[48px] py-3 group"
+                    style={{ borderColor: 'var(--border-hairline)' }}
+                  >
+                    <span className="type-label">{item.label}</span>
+                    <span
+                      className="type-meta inline-flex items-center gap-2"
+                      style={{ color: 'var(--ink-primary)' }}
+                    >
+                      <span>{item.value}</span>
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M5 11L11 5M6.5 5H11V9.5"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </a>
                 ))}
               </div>
             </div>
           </div>
-
-          {/* Right - Contact */}
-          <div className="space-y-6">
-            {/* Contact cards */}
-            {questItems.map((item, i) => (
-              <button
-                key={i}
-                data-clickable
-                className="glass-card rounded-2xl p-6 w-full text-left group hover:border-dverse-glow/20 transition-all duration-300"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <span className="text-2xl">{item.icon}</span>
-                    <div>
-                      <div className="text-xs text-white/30 uppercase tracking-wider">
-                        {item.label}
-                      </div>
-                      <div className="text-base font-medium text-white mt-0.5">
-                        {item.value}
-                      </div>
-                    </div>
-                  </div>
-                  <span className="text-xs text-dverse-glow opacity-0 group-hover:opacity-100 transition-opacity font-medium">
-                    {item.action} →
-                  </span>
-                </div>
-              </button>
-            ))}
-
-            {/* CTA */}
-            <div className="glass-card rounded-3xl p-8 text-center bg-gradient-to-br from-dverse-glow/10 to-dverse-glow2/5 border-dverse-glow/20">
-              <div className="text-4xl mb-4">🎯</div>
-              <h3 className="text-xl font-bold font-space text-white mb-2">
-                Ready to Quest?
-              </h3>
-              <p className="text-sm text-white/30 mb-6">
-                Whether it's a film, an AI project, a game, or something entirely new —
-                let's create it together.
-              </p>
-              <button
-                data-clickable
-                className="px-8 py-4 rounded-2xl bg-gradient-to-r from-dverse-glow to-dverse-glow2 text-white font-semibold text-sm hover:shadow-xl hover:shadow-dverse-glow/30 transition-all duration-300 hover:scale-105"
-              >
-                Start a New Quest →
-              </button>
-            </div>
-          </div>
         </div>
+      </section>
 
-        {/* Footer */}
-        <div className="mt-32 pt-8 border-t border-white/5 text-center">
-          <p className="text-xs text-white/15">
-            © 2024 The D'Verse Experience. Crafted with Three.js, React & Imagination.
+      <footer
+        className="relative z-10 py-10"
+        style={{ borderTop: '1px solid var(--border-hairline)' }}
+      >
+        <div className="site-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="text-sm" style={{ color: 'var(--ink-muted)' }}>
+            Dhairya Shah, D’Verse
           </p>
+          <p className="type-meta">2026</p>
         </div>
-      </div>
-    </section>
+      </footer>
+    </>
   );
 }
