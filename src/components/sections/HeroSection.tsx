@@ -1,93 +1,74 @@
-import { useEffect, useState } from 'react';
-
 export function HeroSection() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    setTimeout(() => setVisible(true), 300);
-  }, []);
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  };
 
   return (
     <section
       id="hero"
-      className="section-container flex items-center justify-center relative overflow-hidden"
+      className="section-container flex items-center justify-center relative pt-24 pb-16"
     >
-      <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        {/* Left side - spacer for the 3D "D" */}
-        <div className="hidden lg:block" />
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        {/* Left side — open space for the 3D volumetric D */}
+        <div className="hidden lg:block" aria-hidden="true" />
 
-        {/* Right side - content */}
-        <div
-          className={`space-y-8 transition-all duration-1000 ${
-            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-          }`}
-        >
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dverse-glow/10 border border-dverse-glow/20 text-dverse-glow text-xs font-medium tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-dverse-glow animate-breathe" />
-              The Digital Ecosystem
-            </div>
-          </div>
-
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black font-space leading-[0.9] tracking-tighter">
-            <span className="text-white"></span>
-            <br />
-            <span className="text-gradient">Dhairya</span>
-            <br />
-            <span className="text-white/80">Shah</span>
-          </h1>
-
-          <p className="text-lg text-white/40 max-w-md leading-relaxed">
-            A young aspirator creating ecosystems where cinema, AI, gaming, and collaborative tools
-            converge into one unified creative universe.
+        {/* Right side — editorial hero content */}
+        <div className="space-y-7 min-w-0">
+          <p className="text-sm font-medium text-[#7cc0ff]">
+            The D'Verse digital ecosystem
           </p>
 
-          <div className="flex flex-wrap gap-4">
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold font-space leading-[1.02] tracking-[-0.03em] text-white">
+            <span className="text-editorial">Dhairya</span>{' '}
+            <span className="text-white/90">Shah</span>
+          </h1>
+
+          <p className="text-base sm:text-lg text-[#9ea5b4] max-w-lg leading-relaxed">
+            A young creator building ecosystems where cinema, AI, gaming, and collaborative
+            tools converge into one unified creative universe.
+          </p>
+
+          <div className="flex flex-wrap gap-3 pt-1">
             <button
-              data-clickable
-              onClick={() => {
-                document.getElementById('films')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="group px-8 py-4 rounded-2xl bg-gradient-to-r from-dverse-glow to-dverse-glow2 text-white font-semibold text-sm hover:shadow-xl hover:shadow-dverse-glow/30 transition-all duration-300 hover:scale-105"
+              type="button"
+              onClick={() => scrollTo('films')}
+              className="btn-press min-h-[48px] px-7 py-3 rounded-full bg-[#7cc0ff] text-[#04121f] font-semibold text-sm [@media(hover:hover)]:hover:bg-[#5aa9f7]"
             >
-              Explore the Verse
-              <span className="inline-block ml-2 group-hover:translate-x-1 transition-transform">
-                →
-              </span>
+              Explore D'Verse
             </button>
             <button
-              data-clickable
-              onClick={() => {
-                document.getElementById('quest')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="px-8 py-4 rounded-2xl glass-card text-white/70 font-semibold text-sm hover:text-white transition-all duration-300"
+              type="button"
+              onClick={() => scrollTo('quest')}
+              className="btn-press min-h-[48px] px-7 py-3 rounded-full bg-white/[0.06] border border-white/15 text-white font-semibold text-sm [@media(hover:hover)]:hover:bg-white/[0.12]"
             >
-              D'Quest Contact
+              Contact Dhairya
             </button>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-6 pt-8 border-t border-white/5">
-            <div>
-              <div className="text-2xl font-bold text-gradient font-space">1B+</div>
-              <div className="text-xs text-white/30 mt-1">Followers Reached</div>
+          <dl className="grid grid-cols-3 gap-6 pt-8 border-t border-white/10">
+            <div className="min-w-0">
+              <dt className="text-xs text-[#9ea5b4]">Followers reached</dt>
+              <dd className="text-2xl font-bold text-white font-space tabular-nums mt-1">
+                1B+
+              </dd>
             </div>
-            <div>
-              <div className="text-2xl font-bold text-gradient font-space">5+</div>
-              <div className="text-xs text-white/30 mt-1">Ecosystems</div>
+            <div className="min-w-0">
+              <dt className="text-xs text-[#9ea5b4]">D'Verse pillars</dt>
+              <dd className="text-2xl font-bold text-white font-space tabular-nums mt-1">
+                5
+              </dd>
             </div>
-            <div>
-              <div className="text-2xl font-bold text-gradient font-space">∞</div>
-              <div className="text-xs text-white/30 mt-1">Possibilities</div>
+            <div className="min-w-0">
+              <dt className="text-xs text-[#9ea5b4]">Focus</dt>
+              <dd className="text-2xl font-bold text-[#7cc0ff] font-space mt-1">
+                3D &amp; AI
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-float">
-        <span className="text-xs text-white/20 tracking-widest uppercase">Scroll</span>
-        <div className="w-px h-8 bg-gradient-to-b from-dverse-glow/50 to-transparent" />
       </div>
     </section>
   );

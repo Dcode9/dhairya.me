@@ -1,4 +1,12 @@
 import { useRef } from 'react';
+import {
+  FilmIcon,
+  BookIcon,
+  EyeIcon,
+  VideoIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+} from '../Icons';
 
 const films = [
   {
@@ -7,32 +15,26 @@ const films = [
     description:
       'A cinematic exploration of digital culture, reaching over 1 billion followers through the art of golden repair — finding beauty in imperfection.',
     tags: ['Documentary', 'Viral', 'Cultural'],
-    color: 'from-amber-500/20 to-orange-600/20',
-    accent: '#f59e0b',
     year: '2024',
-    image: '🏺',
+    Icon: EyeIcon,
   },
   {
     title: 'The Beggar',
     subtitle: 'Animated Short Film',
     description:
-      'An award-worthy animation exploring themes of perception, empathy, and the invisible threads that connect humanity.',
+      'An animated short exploring themes of perception, empathy, and the invisible threads that connect humanity.',
     tags: ['Animation', '3D', 'Short Film'],
-    color: 'from-blue-500/20 to-cyan-600/20',
-    accent: '#3b82f6',
     year: '2024',
-    image: '🎭',
+    Icon: FilmIcon,
   },
   {
     title: 'Academic Adaptations',
     subtitle: 'Educational Cinema',
     description:
-      'Transforming complex academic concepts into visually stunning cinematic experiences that educate and inspire.',
+      'Transforming complex academic concepts into visually engaging cinematic pieces that educate and inspire.',
     tags: ['Educational', 'Adaptation', 'Cinema'],
-    color: 'from-emerald-500/20 to-teal-600/20',
-    accent: '#10b981',
     year: '2023',
-    image: '📚',
+    Icon: BookIcon,
   },
   {
     title: 'Unseen Narratives',
@@ -40,10 +42,8 @@ const films = [
     description:
       'Pushing the boundaries of storytelling through experimental film techniques and non-linear narrative structures.',
     tags: ['Experimental', 'Series', 'Avant-garde'],
-    color: 'from-purple-500/20 to-pink-600/20',
-    accent: '#a855f7',
     year: '2023',
-    image: '🎬',
+    Icon: VideoIcon,
   },
 ];
 
@@ -51,106 +51,98 @@ export function DFilmsSection() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
-    if (scrollContainerRef.current) {
-      const amount = direction === 'left' ? -400 : 400;
-      scrollContainerRef.current.scrollBy({ left: amount, behavior: 'smooth' });
-    }
+    if (!scrollContainerRef.current) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const amount = direction === 'left' ? -400 : 400;
+    scrollContainerRef.current.scrollBy({
+      left: amount,
+      behavior: reduced ? 'auto' : 'smooth',
+    });
   };
 
   return (
-    <section id="films" className="section-container py-32 relative">
-      {/* Section header */}
-      <div className="max-w-7xl mx-auto px-6 mb-16">
-        <div className="flex items-end justify-between">
-          <div>
-            <span className="text-dverse-glow text-sm font-medium tracking-widest uppercase mb-4 block">
-              🎬 Cinema & Films
-            </span>
-            <h2 className="text-4xl sm:text-5xl font-black font-space tracking-tighter text-white">
-              D'<span className="text-gradient">Films</span>
+    <section id="films" className="section-container py-24 sm:py-32 relative">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-[#7cc0ff] mb-3 inline-flex items-center gap-2">
+              <FilmIcon className="w-4 h-4" />
+              <span>Cinema and films</span>
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-bold font-space tracking-[-0.03em] text-white">
+              D'<span className="text-editorial">Films</span>
             </h2>
-            <p className="text-white/30 mt-4 max-w-lg">
-              Where stories become immersive experiences. From billion-follower campaigns to
-              award-worthy animation.
+            <p className="text-[#9ea5b4] mt-4 max-w-xl leading-relaxed">
+              Where stories become immersive experiences — from billion-follower campaigns
+              to 3D animated shorts.
             </p>
           </div>
-          <div className="hidden sm:flex gap-2">
+          <div className="flex gap-2 shrink-0">
             <button
-              data-clickable
+              type="button"
+              aria-label="Scroll films left"
               onClick={() => scroll('left')}
-              className="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-white/50 hover:text-white transition-colors"
+              className="btn-press w-11 h-11 rounded-full glass-card flex items-center justify-center text-white/70 [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:border-white/25"
             >
-              ←
+              <ChevronLeftIcon className="w-5 h-5" />
             </button>
             <button
-              data-clickable
+              type="button"
+              aria-label="Scroll films right"
               onClick={() => scroll('right')}
-              className="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-white/50 hover:text-white transition-colors"
+              className="btn-press w-11 h-11 rounded-full glass-card flex items-center justify-center text-white/70 [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:border-white/25"
             >
-              →
+              <ChevronRightIcon className="w-5 h-5" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Horizontal scroll gallery */}
       <div
         ref={scrollContainerRef}
-        className="horizontal-scroll px-6 lg:px-[calc((100vw-80rem)/2+1.5rem)]"
+        className="horizontal-scroll px-5 sm:px-6 lg:px-[max(1.5rem,calc((100%-80rem)/2+1.5rem))]"
       >
-        {films.map((film, i) => (
-          <div
-            key={i}
-            className="glass-card glass-card-chromatic rim-light rounded-3xl w-[360px] sm:w-[420px] overflow-hidden group"
-          >
-            {/* Image area */}
-            <div
-              className={`h-56 bg-gradient-to-br ${film.color} flex items-center justify-center relative overflow-hidden`}
+        {films.map((film) => {
+          const FilmGlyph = film.Icon;
+          return (
+            <article
+              key={film.title}
+              className="glass-card glass-card-interactive rounded-3xl p-2 w-[310px] sm:w-[390px] flex flex-col"
             >
-              <span className="text-7xl group-hover:scale-110 transition-transform duration-500">
-                {film.image}
-              </span>
-              <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm text-xs text-white/70 font-medium">
-                {film.year}
+              {/* Concentric inner media frame: outer 24px - 8px padding = 16px */}
+              <div className="media-frame h-48 rounded-2xl bg-gradient-to-br from-white/[0.06] to-white/[0.015] flex items-center justify-center relative overflow-hidden">
+                <div className="w-16 h-16 rounded-2xl bg-[#7cc0ff]/10 border border-[#7cc0ff]/25 text-[#7cc0ff] flex items-center justify-center">
+                  <FilmGlyph className="w-8 h-8" />
+                </div>
+                <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#07080c]/75 backdrop-blur-sm border border-white/10 text-xs text-white/85 font-mono tabular-nums">
+                  {film.year}
+                </span>
               </div>
-              {/* Chromatic aberration effect on hover */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none mix-blend-screen">
-                <div className="absolute inset-0 bg-red-500/5 translate-x-1" />
-                <div className="absolute inset-0 bg-blue-500/5 -translate-x-1" />
-              </div>
-            </div>
 
-            {/* Content */}
-            <div className="p-6 space-y-4">
-              <div>
-                <h3 className="text-xl font-bold font-space text-white group-hover:text-gradient transition-all duration-300">
-                  {film.title}
-                </h3>
-                <p className="text-sm text-white/40 mt-1">{film.subtitle}</p>
+              <div className="p-5 flex-1 flex flex-col gap-3 min-w-0">
+                <div>
+                  <h3 className="text-xl font-bold font-space text-white">
+                    {film.title}
+                  </h3>
+                  <p className="text-sm text-[#7cc0ff] mt-0.5">{film.subtitle}</p>
+                </div>
+                <p className="text-sm text-[#9ea5b4] leading-relaxed flex-1">
+                  {film.description}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {film.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.04] border border-white/10 text-white/75"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <p className="text-sm text-white/30 leading-relaxed">{film.description}</p>
-              <div className="flex flex-wrap gap-2">
-                {film.tags.map((tag, j) => (
-                  <span
-                    key={j}
-                    className="px-3 py-1 rounded-full text-xs font-medium border border-white/10 text-white/40"
-                    style={{ borderColor: `${film.accent}33` }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <button
-                data-clickable
-                className="flex items-center gap-2 text-sm font-medium mt-2 transition-colors"
-                style={{ color: film.accent }}
-              >
-                View Project
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </button>
-            </div>
-          </div>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

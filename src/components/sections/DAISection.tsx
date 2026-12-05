@@ -1,18 +1,20 @@
+import { SparkCpuIcon, VideoIcon, BookIcon, EyeIcon, MicIcon } from '../Icons';
+
 const aiProjects = [
   {
     title: 'Neural Video Gen',
     description:
-      'Advanced AI-driven video generation pipeline that transforms text prompts into cinematic sequences with unprecedented quality.',
+      'AI-driven video generation pipeline that transforms text prompts into cinematic sequences with fine-grained motion control.',
     features: ['Text-to-Video', 'Style Transfer', 'Motion Control'],
-    icon: '🎥',
+    Icon: VideoIcon,
     status: 'Active',
   },
   {
     title: 'Generative Storytelling',
     description:
-      'AI-powered narrative engine that crafts compelling stories with dynamic branching paths and emotional intelligence.',
+      'AI-powered narrative engine that crafts stories with dynamic branching paths and expressive pacing.',
     features: ['NLP Engine', 'Emotion AI', 'Branching Logic'],
-    icon: '📖',
+    Icon: BookIcon,
     status: 'Beta',
   },
   {
@@ -20,116 +22,104 @@ const aiProjects = [
     description:
       'Computer vision system for real-time scene analysis, object detection, and intelligent frame composition.',
     features: ['Scene Analysis', 'Object Detection', 'Auto-Compose'],
-    icon: '👁️',
+    Icon: EyeIcon,
     status: 'Research',
   },
   {
     title: 'Voice Synthesis',
     description:
-      'Next-generation voice cloning and synthesis for creating authentic character voices in multiple languages.',
+      'Voice cloning and synthesis workflow for creating natural character voices across multiple languages.',
     features: ['Voice Clone', 'Multi-Language', 'Emotion Tone'],
-    icon: '🎙️',
+    Icon: MicIcon,
     status: 'Active',
   },
 ];
 
+const pipelineSteps = ['Input', 'Process', 'Generate', 'Output'];
+
 export function DAISection() {
   return (
-    <section id="ai" className="section-container py-32 relative">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-20">
-          <span className="text-dverse-cyan text-sm font-medium tracking-widest uppercase mb-4 block">
-            🧠 Artificial Intelligence
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-black font-space tracking-tighter text-white">
-            D'<span className="text-gradient">AI</span>
+    <section id="ai" className="section-container py-24 sm:py-32 relative">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+        <div className="mb-14 max-w-2xl">
+          <p className="text-sm font-medium text-[#7cc0ff] mb-3 inline-flex items-center gap-2">
+            <SparkCpuIcon className="w-4 h-4" />
+            <span>Artificial intelligence</span>
+          </p>
+          <h2 className="text-3xl sm:text-5xl font-bold font-space tracking-[-0.03em] text-white">
+            D'<span className="text-editorial">AI</span>
           </h2>
-          <p className="text-white/30 mt-4 max-w-2xl mx-auto">
-            Harnessing the power of artificial intelligence to revolutionize creative workflows —
-            from video generation to narrative design.
+          <p className="text-[#9ea5b4] mt-4 leading-relaxed">
+            Applied artificial intelligence for creative workflows — from video generation
+            to narrative design and real-time visual analysis.
           </p>
         </div>
 
-        {/* AI Pipeline visualization */}
-        <div className="relative mb-20">
-          <div className="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-dverse-glow/30 to-transparent -translate-y-1/2 hidden lg:block" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {['Input', 'Process', 'Generate', 'Output'].map((step, i) => (
-              <div key={i} className="text-center relative">
-                <div className="w-12 h-12 rounded-full bg-dverse-glow/20 border border-dverse-glow/30 flex items-center justify-center mx-auto mb-3 text-dverse-glow font-bold font-space relative z-10">
-                  {i + 1}
-                </div>
-                <span className="text-xs text-white/40 uppercase tracking-wider">{step}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* AI Pipeline steps */}
+        <ol className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+          {pipelineSteps.map((step, i) => (
+            <li
+              key={step}
+              className="glass-card rounded-2xl px-5 py-4 flex items-center gap-3.5"
+            >
+              <span className="w-9 h-9 rounded-full bg-[#7cc0ff]/12 border border-[#7cc0ff]/30 flex items-center justify-center text-[#7cc0ff] text-sm font-semibold font-mono tabular-nums shrink-0">
+                0{i + 1}
+              </span>
+              <span className="text-sm font-medium text-white/90">{step}</span>
+            </li>
+          ))}
+        </ol>
 
         {/* Projects grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {aiProjects.map((project, i) => (
-            <div
-              key={i}
-              className="glass-card glass-card-chromatic rim-light rounded-2xl p-8 group hover:bg-white/[0.04] transition-all duration-500"
-            >
-              <div className="flex items-start justify-between mb-6">
-                <div className="flex items-center gap-4">
-                  <span className="text-4xl">{project.icon}</span>
-                  <div>
-                    <h3 className="text-xl font-bold font-space text-white">
-                      {project.title}
-                    </h3>
+          {aiProjects.map((project) => {
+            const ProjectIcon = project.Icon;
+            return (
+              <article
+                key={project.title}
+                className="glass-card glass-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col gap-5 min-w-0"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="w-12 h-12 rounded-xl bg-white/[0.05] border border-white/10 text-[#7cc0ff] flex items-center justify-center shrink-0">
+                      <ProjectIcon className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-xl font-bold font-space text-white">
+                        {project.title}
+                      </h3>
+                      <span
+                        className={`text-xs font-medium px-2.5 py-0.5 rounded-full mt-1.5 inline-block border ${
+                          project.status === 'Active'
+                            ? 'bg-emerald-500/12 text-emerald-300 border-emerald-500/25'
+                            : project.status === 'Beta'
+                            ? 'bg-amber-500/12 text-amber-300 border-amber-500/25'
+                            : 'bg-[#7cc0ff]/12 text-[#7cc0ff] border-[#7cc0ff]/25'
+                        }`}
+                      >
+                        {project.status}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-sm text-[#9ea5b4] leading-relaxed flex-1">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.07]">
+                  {project.features.map((feature) => (
                     <span
-                      className={`text-xs font-medium px-2 py-0.5 rounded-full mt-1 inline-block ${
-                        project.status === 'Active'
-                          ? 'bg-emerald-500/20 text-emerald-400'
-                          : project.status === 'Beta'
-                          ? 'bg-amber-500/20 text-amber-400'
-                          : 'bg-blue-500/20 text-blue-400'
-                      }`}
+                      key={feature}
+                      className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] text-white/80 border border-white/[0.08]"
                     >
-                      {project.status}
+                      {feature}
                     </span>
-                  </div>
+                  ))}
                 </div>
-              </div>
-
-              <p className="text-sm text-white/30 leading-relaxed mb-6">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                {project.features.map((feature, j) => (
-                  <span
-                    key={j}
-                    className="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/5 text-white/50 border border-white/5"
-                  >
-                    {feature}
-                  </span>
-                ))}
-              </div>
-
-              {/* Neural network visualization */}
-              <div className="mt-6 pt-6 border-t border-white/5">
-                <div className="flex items-center gap-2">
-                  <div className="flex -space-x-1">
-                    {[...Array(5)].map((_, j) => (
-                      <div
-                        key={j}
-                        className="w-2 h-2 rounded-full border border-dverse-dark"
-                        style={{
-                          backgroundColor:
-                            j < 3 ? '#6c5ce7' : j < 4 ? '#a855f7' : '#22d3ee',
-                          opacity: 0.5 + j * 0.1,
-                        }}
-                      />
-                    ))}
-                  </div>
-                  <span className="text-xs text-white/20">Neural pathway active</span>
-                </div>
-              </div>
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
