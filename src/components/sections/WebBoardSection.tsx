@@ -1,203 +1,240 @@
+import { useState } from 'react';
+import {
+  BoardIcon,
+  LockIcon,
+  CloudIcon,
+  UsersIcon,
+  PenIcon,
+  DevicesIcon,
+  ShareIcon,
+} from '../Icons';
+
 const features = [
   {
-    icon: '🔐',
+    Icon: LockIcon,
     title: 'Google Sign-In',
     description:
-      'Seamless authentication with Google Sign-In integration. One click to access your boards from anywhere.',
+      'Fast authentication with Google Sign-In integration. One click to access your boards from anywhere.',
     highlight: true,
   },
   {
-    icon: '☁️',
+    Icon: CloudIcon,
     title: 'Cloud Boards',
     description:
-      'All your whiteboards are automatically saved and synced to the cloud. Access them from any device, anytime.',
+      'Every whiteboard is automatically saved and synced to the cloud so you can pick up on any device.',
     highlight: true,
   },
   {
-    icon: '👥',
+    Icon: UsersIcon,
     title: 'Real-Time Collaboration',
     description:
-      'Work together simultaneously with your team. See cursors, strokes, and edits in real-time.',
+      'Work together simultaneously with your team — live cursors, strokes, and edits in sync.',
     highlight: false,
   },
   {
-    icon: '🎨',
+    Icon: PenIcon,
     title: 'Rich Drawing Tools',
     description:
-      'Pen, marker, highlighter, shapes, text, and image insertion. Everything you need for visual thinking.',
+      'Pen, marker, highlighter, shapes, text, and image placement for visual thinking.',
     highlight: false,
   },
   {
-    icon: '📱',
+    Icon: DevicesIcon,
     title: 'Cross-Platform',
     description:
-      'Works beautifully on desktop, tablet, and mobile. Responsive design that adapts to every screen size.',
+      'Responsive canvas designed for desktop, tablet, and phone screens.',
     highlight: false,
   },
   {
-    icon: '🔗',
+    Icon: ShareIcon,
     title: 'Share & Export',
     description:
-      'Share boards with a simple link. Export to PNG, PDF, or SVG for presentations and documentation.',
+      'Share boards with a link or export to PNG, PDF, or SVG for presentations and docs.',
     highlight: false,
   },
 ];
 
+const canvasTools = [
+  { id: 'pen', label: 'Freehand pen' },
+  { id: 'box', label: 'Frame tool' },
+  { id: 'connect', label: 'Connector' },
+  { id: 'note', label: 'Text note' },
+];
+
 export function WebBoardSection() {
+  const [activeTool, setActiveTool] = useState('pen');
+
   return (
-    <section id="webboard" className="section-container py-32 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-20">
-          <span className="text-emerald-400 text-sm font-medium tracking-widest uppercase mb-4 block">
-            📋 Collaborative Tool
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-black font-space tracking-tighter text-white">
-            Web<span className="text-gradient">Board</span>
+    <section id="webboard" className="section-container py-24 sm:py-32 relative">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+        <div className="mb-14 max-w-2xl">
+          <p className="text-sm font-medium text-[#7cc0ff] mb-3 inline-flex items-center gap-2">
+            <BoardIcon className="w-4 h-4" />
+            <span>Collaborative tool</span>
+          </p>
+          <h2 className="text-3xl sm:text-5xl font-bold font-space tracking-[-0.03em] text-white">
+            Web<span className="text-editorial">Board</span>
           </h2>
-          <p className="text-white/30 mt-4 max-w-2xl mx-auto">
-            A real-time collaborative whiteboard that brings teams together — powered by
-            cloud sync and intuitive design.
+          <p className="text-[#9ea5b4] mt-4 leading-relaxed">
+            A real-time collaborative whiteboard that brings teams together with instant
+            cloud sync and clean vector tooling.
           </p>
         </div>
 
-        {/* Board mockup */}
-        <div className="glass-card rounded-3xl p-1 mb-16 max-w-4xl mx-auto">
-          <div className="rounded-[1.25rem] bg-dverse-deeper/80 p-6 relative overflow-hidden">
-            {/* Toolbar */}
-            <div className="flex items-center justify-between mb-6">
-              <div className="flex items-center gap-3">
-                <div className="w-3 h-3 rounded-full bg-red-500/60" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
-                <div className="w-3 h-3 rounded-full bg-green-500/60" />
-                <span className="text-xs text-white/20 ml-3 font-mono">
-                  webboard.dverse.app
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="px-3 py-1 rounded-full bg-dverse-glow/20 text-xs text-dverse-glow">
-                  3 Online
-                </div>
-              </div>
+        {/* Concentric workspace preview (no faux OS traffic lights) */}
+        <div className="glass-card rounded-3xl p-2 mb-14 max-w-4xl">
+          <div className="media-frame rounded-2xl bg-[#0e1017] p-5 sm:p-6 relative overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <span className="text-xs text-[#9ea5b4] font-mono">
+                webboard.dverse.app
+              </span>
+              <span className="px-3 py-1 rounded-full bg-[#7cc0ff]/12 border border-[#7cc0ff]/25 text-xs text-[#7cc0ff] font-medium tabular-nums">
+                Live canvas preview
+              </span>
             </div>
 
-            {/* Canvas area */}
-            <div className="h-64 relative rounded-xl border border-white/5 bg-dverse-dark/50">
-              {/* Simulated drawing elements */}
-              <svg className="w-full h-full" viewBox="0 0 800 256">
-                {/* Grid dots */}
-                {Array.from({ length: 20 }).map((_, i) =>
-                  Array.from({ length: 8 }).map((_, j) => (
-                    <circle
-                      key={`${i}-${j}`}
-                      cx={40 + i * 38}
-                      cy={16 + j * 32}
-                      r="0.5"
-                      fill="rgba(255,255,255,0.05)"
-                    />
-                  ))
-                )}
-                {/* Drawn elements */}
+            <div className="h-60 sm:h-64 relative rounded-xl border border-white/[0.08] bg-[#07080c] overflow-hidden">
+              <svg
+                className="w-full h-full"
+                viewBox="0 0 800 256"
+                role="img"
+                aria-label="Interactive whiteboard preview showing connected Ideas Hub and Design nodes"
+              >
+                <defs>
+                  <pattern
+                    id="wb-dots"
+                    width="32"
+                    height="32"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <circle cx="16" cy="16" r="0.9" fill="rgba(255,255,255,0.08)" />
+                  </pattern>
+                </defs>
+                <rect width="800" height="256" fill="url(#wb-dots)" />
+
+                {/* Orthogonal connector */}
+                <path
+                  d="M 280 82 H 340 V 92 H 400"
+                  fill="none"
+                  stroke="#7cc0ff"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 4"
+                  opacity="0.65"
+                />
+
                 <rect
                   x="100"
-                  y="40"
+                  y="44"
                   width="180"
-                  height="80"
-                  rx="12"
-                  fill="none"
-                  stroke="#6c5ce7"
-                  strokeWidth="2"
-                  opacity="0.5"
+                  height="76"
+                  rx="10"
+                  fill="#0e1017"
+                  stroke="#7cc0ff"
+                  strokeWidth="1.5"
+                  opacity="0.9"
                 />
-                <text x="140" y="85" fill="#6c5ce7" fontSize="12" opacity="0.7">
+                <text
+                  x="190"
+                  y="87"
+                  textAnchor="middle"
+                  fill="#f4f5f7"
+                  fontSize="13"
+                  fontFamily="Space Grotesk, sans-serif"
+                  fontWeight="600"
+                >
                   Ideas Hub
                 </text>
+
                 <rect
                   x="400"
-                  y="60"
-                  width="160"
-                  height="60"
-                  rx="12"
-                  fill="none"
-                  stroke="#22d3ee"
-                  strokeWidth="2"
-                  opacity="0.5"
+                  y="58"
+                  width="170"
+                  height="68"
+                  rx="10"
+                  fill="#0e1017"
+                  stroke="rgba(255,255,255,0.28)"
+                  strokeWidth="1.5"
                 />
-                <text x="430" y="95" fill="#22d3ee" fontSize="12" opacity="0.7">
-                  Design
+                <text
+                  x="485"
+                  y="97"
+                  textAnchor="middle"
+                  fill="#f4f5f7"
+                  fontSize="13"
+                  fontFamily="Space Grotesk, sans-serif"
+                  fontWeight="600"
+                >
+                  Design System
                 </text>
-                <line
-                  x1="280"
-                  y1="80"
-                  x2="400"
-                  y2="90"
-                  stroke="#a855f7"
-                  strokeWidth="2"
-                  opacity="0.3"
-                  strokeDasharray="4 4"
-                />
+
                 <path
-                  d="M 150 180 Q 250 140 350 180 Q 450 220 550 170"
+                  d="M 150 184 Q 260 148 370 184 T 590 176"
                   fill="none"
-                  stroke="#f472b6"
+                  stroke="#7cc0ff"
                   strokeWidth="2"
-                  opacity="0.4"
+                  opacity={activeTool === 'pen' ? 0.85 : 0.35}
                 />
-                {/* Cursor indicators */}
-                <circle cx="420" cy="100" r="4" fill="#22d3ee" opacity="0.7" />
-                <text x="430" y="104" fill="#22d3ee" fontSize="8" opacity="0.5">
-                  Alex
-                </text>
-                <circle cx="200" cy="70" r="4" fill="#6c5ce7" opacity="0.7" />
-                <text x="210" y="74" fill="#6c5ce7" fontSize="8" opacity="0.5">
-                  You
-                </text>
               </svg>
 
-              {/* Toolbar overlay */}
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 px-3 py-2 rounded-xl bg-black/40 backdrop-blur-sm border border-white/10">
-                {['✏️', '🖊️', '⬜', '⭕', '📝', '🖼️', '↩️'].map((tool, i) => (
-                  <button
-                    key={i}
-                    data-clickable
-                    className="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center text-xs transition-colors"
-                  >
-                    {tool}
-                  </button>
-                ))}
+              {/* Accessible tool selector */}
+              <div
+                role="toolbar"
+                aria-label="Canvas tool preview"
+                className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 p-1 rounded-full bg-[#0e1017]/90 backdrop-blur-md border border-white/12"
+              >
+                {canvasTools.map((tool) => {
+                  const selected = activeTool === tool.id;
+                  return (
+                    <button
+                      key={tool.id}
+                      type="button"
+                      onClick={() => setActiveTool(tool.id)}
+                      aria-pressed={selected}
+                      className={`btn-press min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-medium ${
+                        selected
+                          ? 'bg-[#7cc0ff] text-[#04121f]'
+                          : 'text-[#9ea5b4] [@media(hover:hover)]:hover:text-white [@media(hover:hover)]:hover:bg-white/[0.06]'
+                      }`}
+                    >
+                      {tool.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
         </div>
 
         {/* Features grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((feature, i) => (
-            <div
-              key={i}
-              className={`glass-card rounded-2xl p-6 group transition-all duration-500 ${
-                feature.highlight
-                  ? 'ring-1 ring-dverse-glow/20 bg-dverse-glow/[0.03]'
-                  : ''
-              }`}
-            >
-              <div className="flex items-start gap-4">
-                <span className="text-3xl">{feature.icon}</span>
-                <div>
-                  <h3 className="text-base font-bold font-space text-white flex items-center gap-2">
-                    {feature.title}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {features.map((feature) => {
+            const FeatureIcon = feature.Icon;
+            return (
+              <div
+                key={feature.title}
+                className={`glass-card glass-card-interactive rounded-2xl p-6 flex items-start gap-4 min-w-0 ${
+                  feature.highlight ? 'border-[#7cc0ff]/30' : ''
+                }`}
+              >
+                <div className="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 text-[#7cc0ff] flex items-center justify-center shrink-0">
+                  <FeatureIcon className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold font-space text-white flex flex-wrap items-center gap-2">
+                    <span>{feature.title}</span>
                     {feature.highlight && (
-                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-dverse-glow/20 text-dverse-glow">
-                        KEY SPEC
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#7cc0ff]/12 text-[#7cc0ff] border border-[#7cc0ff]/25">
+                        Core
                       </span>
                     )}
                   </h3>
-                  <p className="text-sm text-white/30 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#9ea5b4] mt-2 leading-relaxed">
                     {feature.description}
                   </p>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
